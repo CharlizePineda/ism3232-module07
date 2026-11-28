@@ -44,7 +44,7 @@ INSERT OR IGNORE INTO rentals (rental_id, item_name, supplier, category, descrip
 INSERT OR IGNORE INTO quotes (quote_id, customer_name, event_type, event_date, guest_count, status) VALUES
     ('Q001', 'Diane Roberts', 'wedding', '2027-06-12', 100, 'pending'),
     ('Q002', 'Cheyenne Fox', 'wedding', '2027-02-21', 50, 'approved'),
-    ('Q003', 'Josephina Grant', 'birthday', '2026-12-18', 94, 'pending'),
+    ('Q003', 'Josephina Grant', 'birthday', '2026-12-30', 94, 'pending'),
     ('Q004', 'Sam Julliard', 'corporate event', '2027-01-04', 352, 'pending'),
     ('Q005', 'Liam Brown', 'wedding', '2028-04-17', 84, 'pending');
 
