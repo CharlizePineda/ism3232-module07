@@ -52,3 +52,26 @@ def test_reject_does_not_change_quote_or_allow_later_approval(tmp_path):
     assert database.reject_request(db_file, number) == "Request 1 rejected."
     assert database.find_quote(db_file, "Q001")["guest_count"] == original
     assert database.approve_request(db_file, number) == "Request 1 is already rejected."
+
+
+def test_status_report_counts_quotes(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.status_report(db_file)
+    assert report == [
+        {"status": "approved", "quotes": 1},
+        {"status": "pending", "quotes": 4},
+    ]
+
+
+def test_set_rental_quantity(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_rental_quantity(db_file, "CHR-001", 250)
+    assert database.find_rentals(db_file, "CHR-001")["quantity_available"] == 250
+
+
+def test_set_rental_quantity_unchanged(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_rental_quantity(db_file, "CHR-001", 250)
+    database.set_rental_quantity(db_file, "CHR-002", 200)
+    assert database.find_rentals(db_file, "CHR-001")["quantity_available"] == 250
+    assert database.find_rentals(db_file, "CHR-002")["quantity_available"] == 200

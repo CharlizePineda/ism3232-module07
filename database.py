@@ -129,7 +129,7 @@ def approve_request(db_file, number):
 
 
 def reject_request(db_file, number):
-    """Reject a waiting request without change the quote."""
+    """Reject a waiting request without changing the quote."""
     request = find_request(db_file, number)
     if request is None:
         return f"There is no request{number}."
@@ -146,3 +146,27 @@ def reject_request(db_file, number):
 def all_quotes(db_file):
     """Return all quotes for the staff view."""
     return query_all(db_file, "SELECT * FROM quotes ORDER BY quote_id")
+
+
+def status_report(db_file):
+    """Return how many quotes have each status."""
+    sql = (
+        "SELECT status, COUNT(*) AS quotes FROM quotes GROUP BY status ORDER BY status"
+    )
+    return query_all(db_file, sql)
+
+
+def set_rental_quantity(db_file, rental_id, quantity):
+    """Set the available quantity for one rental product."""
+    change(
+        db_file,
+        "UPDATE rentals SET quantity_available = ? WHERE rental_id = ?",
+        (quantity, rental_id),
+    )
+
+
+def rental_choices(db_file):
+    """Return a list of rental items for a dropdown menu."""
+    return query_all(
+        db_file, "SELECT rental_id, item_name FROM rentals ORDER BY item_name"
+    )
