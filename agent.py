@@ -1,7 +1,7 @@
 # agent.py
 # Author: Charlize Pineda
 
-HANDOFF_WORDS = ["refund, payment, card, charge, paid, pay"]
+HANDOFF_WORDS = ["refund", "payment", "card", "charge", "paid", "pay", "gift card"]
 MAX_TOOL_ROUNDS = 3
 
 

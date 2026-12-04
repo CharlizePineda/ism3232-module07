@@ -147,7 +147,6 @@ def all_quotes(db_file):
     """Return all quotes for the staff view."""
     return query_all(db_file, "SELECT * FROM quotes ORDER BY quote_id")
 
-
 def status_report(db_file):
     """Return how many quotes have each status."""
     sql = (
@@ -155,18 +154,21 @@ def status_report(db_file):
     )
     return query_all(db_file, sql)
 
-
 def set_rental_quantity(db_file, rental_id, quantity):
     """Set the available quantity for one rental product."""
-    change(
-        db_file,
-        "UPDATE rentals SET quantity_available = ? WHERE rental_id = ?",
-        (quantity, rental_id),
-    )
-
+    change(db_file, "UPDATE rentals SET quantity_available = ? WHERE rental_id = ?", (quantity, rental_id))
 
 def rental_choices(db_file):
     """Return a list of rental items for a dropdown menu."""
-    return query_all(
-        db_file, "SELECT rental_id, item_name FROM rentals ORDER BY item_name"
-    )
+    return query_all(db_file, "SELECT rental_id, item_name FROM rentals ORDER BY item_name")
+
+
+def reset_database(db_file):
+    """Delete all three tables, then build them again from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS quote_items")
+    conn.execute("DROP TABLE IF EXISTS rentals")
+    conn.execute("DROP TABLE IF EXISTS quotes")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)

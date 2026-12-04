@@ -15,7 +15,7 @@ from tools import SetPieceTools
 
 create_tables(DB_FILE)
 bot = SupportChatbot(
-    "Sunny", INSTRUCTIONS, SetPieceTools(DB_FILE), OllamaModel(MODEL_NAME)
+    "Tally", INSTRUCTIONS, SetPieceTools(DB_FILE), OllamaModel(MODEL_NAME)
 )
 
 print("Type a message, or type quit to stop.")
